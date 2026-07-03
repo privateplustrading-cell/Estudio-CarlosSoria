@@ -1,0 +1,1262 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#11131a">
+  <title>Estudio de Mercado de Carlos</title>
+  <style>
+    :root {
+      --bg: #0d0f14;
+      --panel: #161923;
+      --panel-2: #1c202c;
+      --ink: #f4f1ea;
+      --muted: #a9afbd;
+      --line: rgba(244, 241, 234, .13);
+      --accent: #cfdd7a;
+      --accent-ink: #11150c;
+      --accent-2: #82c6e8;
+      --danger: #ef9b8e;
+      --shadow: 0 18px 55px rgba(0,0,0,.32);
+      --radius: 22px;
+      --max: 720px;
+    }
+
+    * { box-sizing: border-box; }
+    html { min-height: 100%; background: var(--bg); }
+    body {
+      margin: 0;
+      min-width: 320px;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 0%, rgba(130,198,232,.12), transparent 32rem),
+        radial-gradient(circle at 95% 16%, rgba(207,221,122,.10), transparent 28rem),
+        var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input { font: inherit; }
+    button { -webkit-tap-highlight-color: transparent; }
+    button:focus-visible, input:focus-visible {
+      outline: 3px solid var(--accent-2);
+      outline-offset: 3px;
+    }
+
+    .app-shell {
+      width: min(100%, var(--max));
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: max(18px, env(safe-area-inset-top)) 18px max(28px, env(safe-area-inset-bottom));
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 0 0 22px;
+    }
+
+    .wordmark {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .mark {
+      display: grid;
+      width: 30px;
+      height: 30px;
+      place-items: center;
+      border: 1px solid rgba(207,221,122,.55);
+      border-radius: 9px;
+      color: var(--accent);
+      font-size: .9rem;
+    }
+
+    .privacy-pill {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 7px 10px;
+      color: var(--muted);
+      background: rgba(22,25,35,.7);
+      font-size: .72rem;
+      white-space: nowrap;
+    }
+
+    .screen { animation: arrive .24s ease-out both; }
+    @keyframes arrive { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    .hero,
+    .question-card,
+    .report-card,
+    .callout {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(145deg, rgba(28,32,44,.95), rgba(18,20,28,.96));
+      box-shadow: var(--shadow);
+    }
+
+    .hero { padding: clamp(26px, 7vw, 46px); margin-top: 7vh; }
+    .eyebrow {
+      margin: 0 0 14px;
+      color: var(--accent);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      max-width: 16ch;
+      margin-bottom: 18px;
+      font-size: clamp(2.3rem, 9vw, 4.65rem);
+      line-height: .96;
+      letter-spacing: -.065em;
+    }
+    h2 {
+      margin-bottom: 10px;
+      font-size: clamp(1.65rem, 6vw, 2.45rem);
+      line-height: 1.02;
+      letter-spacing: -.045em;
+    }
+    h3 { margin-bottom: 8px; font-size: 1rem; }
+
+    .subtitle {
+      max-width: 46ch;
+      margin-bottom: 28px;
+      color: var(--muted);
+      font-size: 1.04rem;
+      line-height: 1.55;
+    }
+
+    .privacy-note {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      margin: 20px 0 0;
+      padding-top: 17px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .86rem;
+      line-height: 1.45;
+    }
+    .privacy-note strong { color: var(--ink); }
+    .save-control {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      cursor: pointer;
+    }
+    .save-control input { accent-color: var(--accent); width: 18px; height: 18px; flex: 0 0 auto; }
+
+    .actions, .nav-actions, .report-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .actions { margin-top: 26px; }
+
+    .button {
+      min-height: 50px;
+      padding: 13px 17px;
+      border: 1px solid transparent;
+      border-radius: 14px;
+      cursor: pointer;
+      font-weight: 800;
+      line-height: 1.15;
+      transition: transform .14s ease, border-color .14s ease, background .14s ease, opacity .14s ease;
+    }
+    .button:hover { transform: translateY(-1px); }
+    .button:active { transform: translateY(1px); }
+    .button.primary { background: var(--accent); color: var(--accent-ink); }
+    .button.secondary { border-color: var(--line); background: rgba(255,255,255,.035); color: var(--ink); }
+    .button.ghost { border-color: transparent; background: transparent; color: var(--muted); }
+    .button.danger { border-color: rgba(239,155,142,.45); background: rgba(239,155,142,.08); color: #ffd6cf; }
+    .button:disabled { opacity: .42; cursor: not-allowed; transform: none; }
+
+    .resume-note {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border: 1px dashed rgba(130,198,232,.42);
+      border-radius: 14px;
+      color: #cde7f5;
+      background: rgba(130,198,232,.06);
+      font-size: .88rem;
+      line-height: 1.4;
+    }
+
+    .progress-area { margin-bottom: 18px; }
+    .progress-copy {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+      color: var(--muted);
+      font-size: .78rem;
+      font-weight: 700;
+    }
+    .progress-copy strong { color: var(--ink); }
+    .progress-track { height: 9px; overflow: hidden; border-radius: 99px; background: rgba(255,255,255,.08); }
+    .progress-fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width .25s ease; }
+
+    .question-card { padding: clamp(22px, 5vw, 34px); }
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      margin-bottom: 16px;
+      padding: 5px 9px;
+      border: 1px solid rgba(207,221,122,.38);
+      border-radius: 999px;
+      color: var(--accent);
+      background: rgba(207,221,122,.07);
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .question-text { margin-bottom: 10px; font-size: clamp(1.45rem, 5.6vw, 2.1rem); line-height: 1.08; letter-spacing: -.042em; }
+    .question-help { margin-bottom: 20px; color: var(--muted); line-height: 1.45; }
+
+    .callout {
+      margin-bottom: 14px;
+      padding: 15px;
+      border-color: rgba(130,198,232,.26);
+      background: rgba(130,198,232,.055);
+      box-shadow: none;
+    }
+    .callout p { margin: 0 0 10px; color: #d4e9f6; font-size: .92rem; line-height: 1.45; }
+    .callout .button { min-height: 42px; padding: 9px 12px; font-size: .86rem; }
+
+    .choice-grid { display: grid; gap: 10px; }
+    .choice {
+      display: flex;
+      width: 100%;
+      min-height: 58px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 15px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      color: var(--ink);
+      background: rgba(255,255,255,.025);
+      cursor: pointer;
+      text-align: left;
+      transition: border-color .14s ease, background .14s ease, transform .14s ease;
+    }
+    .choice:hover { border-color: rgba(244,241,234,.33); transform: translateY(-1px); }
+    .choice[aria-pressed="true"] { border-color: var(--accent); background: rgba(207,221,122,.12); }
+    .choice-label { font-weight: 720; line-height: 1.26; }
+    .choice-state {
+      display: grid;
+      width: 23px;
+      height: 23px;
+      flex: 0 0 auto;
+      place-items: center;
+      border: 1px solid rgba(244,241,234,.35);
+      border-radius: 50%;
+      color: transparent;
+      font-size: .75rem;
+    }
+    .choice[aria-pressed="true"] .choice-state { border-color: var(--accent); color: var(--accent-ink); background: var(--accent); }
+    .type-multi .choice-state { border-radius: 7px; }
+
+    .limit-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: .78rem;
+    }
+    .limit-row strong { color: var(--accent); }
+
+    .nav-actions {
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 18px;
+    }
+    .nav-actions .right-actions { display: flex; gap: 8px; margin-left: auto; }
+    .skip { min-height: 44px; padding: 9px 8px; color: var(--muted); font-size: .82rem; text-decoration: underline; text-underline-offset: 3px; }
+
+    .report-head { margin: 2px 0 18px; }
+    .report-head h1 { max-width: 14ch; margin-bottom: 12px; }
+    .report-head p { max-width: 55ch; color: var(--muted); line-height: 1.5; }
+    .report-grid { display: grid; gap: 12px; }
+    .report-card { padding: 18px; box-shadow: none; }
+    .report-card.accent { border-color: rgba(207,221,122,.3); background: linear-gradient(145deg, rgba(207,221,122,.11), rgba(28,32,44,.9)); }
+    .report-card p:last-child, .report-card ul:last-child { margin-bottom: 0; }
+    .report-card p { color: #d7d9df; line-height: 1.5; }
+    .report-card ul { margin: 10px 0 0; padding-left: 20px; color: #e8e7e1; line-height: 1.55; }
+    .report-card li + li { margin-top: 3px; }
+    .report-label { margin-bottom: 7px; color: var(--accent); font-size: .72rem; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; }
+    .report-actions { margin-top: 18px; }
+    .report-actions .button { flex: 1 1 190px; }
+
+    .status {
+      min-height: 22px;
+      margin: 14px 2px 0;
+      color: var(--accent-2);
+      font-size: .86rem;
+      line-height: 1.35;
+    }
+    .footnote { margin: 24px 2px 0; color: var(--muted); font-size: .76rem; line-height: 1.45; }
+
+    @media (min-width: 640px) {
+      .app-shell { padding-left: 26px; padding-right: 26px; }
+      .choice-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .choice { min-height: 92px; }
+      .choice-grid.single-column { grid-template-columns: 1fr; }
+      .question-card { padding: 34px; }
+      .report-grid.two { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app-shell" id="app" aria-live="polite"></main>
+
+  <script>
+  (() => {
+    'use strict';
+
+    const STORAGE_KEY = 'estudioMercadoCarlosV1';
+    const app = document.getElementById('app');
+
+    const sections = {
+      A: { short: 'Radar de planes', name: 'RADAR DE PLANES' },
+      B: { short: 'Comer sin dramas', name: 'COMER Y BEBER SIN DRAMAS' },
+      C: { short: 'Ciudad y escapes', name: 'CIUDAD, AIRE LIBRE Y ESCAPES' },
+      D: { short: 'Protocolo de vehículo', name: 'PROTOCOLO DE VEHÍCULO' },
+      E: { short: 'Energía y entorno', name: 'ENERGÍA, RITMO Y ENTORNO' },
+      F: { short: 'Salseo voluntario', name: 'SALSEO DE BAJA INTENSIDAD' },
+      G: { short: 'Antirradar', name: 'ANTIRRADAR' }
+    };
+
+    const planLabels = {
+      gastro: 'comer bien y sin prisa',
+      cine: 'cine con refugio térmico',
+      juegos: 'juegos, arcades y rivalidad civilizada',
+      accion: 'escape room, karting y acción breve',
+      directo: 'conciertos y espectáculos',
+      cultura: 'exposiciones y paseos con algo que mirar',
+      bienestar: 'spa y recuperación de daños',
+      raro: 'experiencias raras con una razón',
+      interior: 'planes de interior cuando el clima delinque',
+      costa: 'playa, costa y aire de sal',
+      monte: 'montaña y naturaleza',
+      pueblo: 'pueblos con excusa fotográfica',
+      vistas: 'miradores y sitios con vistas',
+      mercadillo: 'mercadillos y hallazgos improbables',
+      improvisado: 'planes espontáneos con margen de fuga',
+      descanso: 'sofá premium y paz pública'
+    };
+
+    const questions = [
+      {
+        id: 'q01', section: 'A', type: 'multi', max: 3,
+        text: '¿Qué tres planes comprarías sin pedir dossier previo?',
+        help: 'Elige hasta 3. La honestidad ahorra sufrimiento colectivo.',
+        options: [
+          { id: 'gastro', label: 'Comer muy bien, sin reloj y sin prisa', plan: { gastro: 4 } },
+          { id: 'cine', label: 'Cine: butaca, oscuridad y conversación opcional', plan: { cine: 4, interior: 1 } },
+          { id: 'juegos', label: 'Arcades, bolera o juegos con rivalidad civilizada', plan: { juegos: 4, interior: 1 } },
+          { id: 'accion', label: 'Karting, escape room o competir un rato', plan: { accion: 4 } },
+          { id: 'directo', label: 'Concierto o espectáculo que tenga motivo', plan: { directo: 4 } },
+          { id: 'raro', label: 'Spa, exposición o experiencia poco normal', plan: { bienestar: 2, cultura: 2, raro: 2 } }
+        ]
+      },
+      {
+        id: 'q02', section: 'A', type: 'single',
+        text: 'Barcelona en modo sartén: ¿qué refugio sigue teniendo dignidad?',
+        help: 'Sin discurso de supervivencia. Solo elige el menos criminal.',
+        options: [
+          { id: 'cine', label: 'Cine fresco y oscuro', plan: { cine: 3, interior: 2 } },
+          { id: 'juegos', label: 'Arcades o bolera con aire acondicionado', plan: { juegos: 3, interior: 2 } },
+          { id: 'expo', label: 'Exposición o museo sin aglomeración de colegio', plan: { cultura: 3, interior: 2 } },
+          { id: 'spa', label: 'Spa: que el agua arregle lo que pueda', plan: { bienestar: 4, interior: 2 } },
+          { id: 'merienda', label: 'Merienda larga en sitio con sombra real', plan: { gastro: 3, interior: 1 } },
+          { id: 'casa', label: 'Casa, ventilador y silencio administrativo', plan: { descanso: 4, interior: 2 } }
+        ]
+      },
+      {
+        id: 'q03', section: 'A', type: 'multi', max: 2,
+        text: 'Noche sin circo: marca hasta dos opciones decentes.',
+        help: 'Se admite salir. No se exige entusiasmo performativo.',
+        options: [
+          { id: 'show', label: 'Concierto, monólogo o espectáculo', plan: { directo: 3 } },
+          { id: 'cine', label: 'Cine a hora sensata', plan: { cine: 3, interior: 1 } },
+          { id: 'vista', label: 'Paseo con vistas y algo bueno de comer', plan: { vistas: 2, gastro: 2 } },
+          { id: 'juego', label: 'Juegos, arcade o bolera con puntuación', plan: { juegos: 3, interior: 1 } },
+          { id: 'postre', label: 'Cena o postre en sitio que merezca existir', plan: { gastro: 3 } },
+          { id: 'interior', label: 'Cualquier interior fresco y sin masas humanas', plan: { interior: 3, descanso: 1 } }
+        ]
+      },
+      {
+        id: 'q04', section: 'A', type: 'single',
+        text: '¿Qué actividad con instrucciones toleras mejor?',
+        help: 'No hay diploma al final. Menos mal.',
+        options: [
+          { id: 'escape', label: 'Escape room: resolver cosas bajo presión decorativa', plan: { accion: 3 } },
+          { id: 'taller', label: 'Taller corto: hacer algo y no fingir vocación', plan: { cultura: 2, raro: 2 } },
+          { id: 'foto', label: 'Ruta de foto o paseo con objetivo concreto', plan: { cultura: 2, vistas: 2 } },
+          { id: 'competir', label: 'Competición breve: que haya marcador', plan: { juegos: 3, accion: 1 } },
+          { id: 'demostracion', label: 'Experiencia guiada rara, pero con sentido', plan: { raro: 4 } },
+          { id: 'no', label: 'Ninguna: mi talento está en observar', plan: { descanso: 2 } }
+        ]
+      },
+      {
+        id: 'q05', section: 'A', type: 'single',
+        text: 'Ante un plan que suena un poco raro, tu reacción es…',
+        help: '“Raro” no implica dudoso. Implica que quizá no sale en un folleto beige.',
+        options: [
+          { id: 'dentro', label: 'Dame contexto y probablemente entro', plan: { raro: 4 } },
+          { id: 'si', label: 'Sí, si no requiere disfraz ni humillación pública', plan: { raro: 3 } },
+          { id: 'depende', label: 'Depende de la comida posterior', plan: { raro: 1, gastro: 2 } },
+          { id: 'normal', label: 'Prefiero rareza moderada y salida clara', plan: { cultura: 2 } },
+          { id: 'paso', label: 'El misterio me parece sobrevalorado', plan: { descanso: 1 } }
+        ]
+      },
+      {
+        id: 'q06', section: 'B', type: 'multi', max: 2,
+        text: 'Dos territorios gastronómicos con los que no discutirías.',
+        help: 'Hasta 2. No estamos redactando una autobiografía culinaria.',
+        options: [
+          { id: 'asiatica', label: 'Asiática: ramen, bao, coreano, japonés y familia', food: 'asiática' },
+          { id: 'mediterranea', label: 'Mediterránea: producto, arroces, tapas bien hechas', food: 'mediterránea' },
+          { id: 'hamburguesa', label: 'Hamburguesas, pizzas y gloriosas cosas redondas', food: 'contundente' },
+          { id: 'dulce', label: 'Pastelería, helados y postres con decisiones malas', food: 'dulce' },
+          { id: 'carne', label: 'Carne, brasa y platos que dejan argumento', food: 'brasa' },
+          { id: 'vegetal', label: 'Vegetal, fresco y cosas que sorprenden sin sermón', food: 'fresco' }
+        ]
+      },
+      {
+        id: 'q07', section: 'B', type: 'single',
+        text: 'En caso de empate moral, ¿dulce o salado?',
+        help: 'La respuesta se archivará sin juicio. Casi sin juicio.',
+        options: [
+          { id: 'dulce', label: 'Dulce: final feliz con azúcar', food: 'preferencia dulce' },
+          { id: 'salado', label: 'Salado: la gente seria también come bien', food: 'preferencia salada' },
+          { id: 'ambos', label: 'Ambos: no voy a fingir capacidad de elegir', food: 'dulce y salado' },
+          { id: 'depende', label: 'Depende del momento, como casi todo lo defendible', food: 'según el momento' }
+        ]
+      },
+      {
+        id: 'q08', section: 'B', type: 'single',
+        text: '¿Sitio conocido que cumple o descubrimiento con riesgo controlado?',
+        help: 'No se admiten reseñas escritas con rabia.',
+        options: [
+          { id: 'nuevo', label: 'Sitio nuevo: que haya algo que contar', food: 'descubrir sitios nuevos' },
+          { id: 'mitad', label: 'Mitad y mitad: la innovación tiene límites', food: 'alternar novedades y favoritos' },
+          { id: 'favorito', label: 'Favorito probado: no arreglo lo que funciona', food: 'repetir favoritos' },
+          { id: 'recomendado', label: 'Nuevo, pero recomendado por alguien con criterio', food: 'novedades filtradas' }
+        ]
+      },
+      {
+        id: 'q09', section: 'B', type: 'scale',
+        text: 'Nivel de picante tolerable sin escribir testamento.',
+        help: 'Escala técnicamente precisa. Por una vez.',
+        options: [
+          { id: 'cero', label: '0 — que ni se entere', food: 'picante: nada' },
+          { id: 'leve', label: '1 — una amenaza simbólica', food: 'picante: leve' },
+          { id: 'medio', label: '2 — que se note, sin funeral', food: 'picante: medio' },
+          { id: 'alto', label: '3 — me gusta vivir con consecuencias', food: 'picante: alto' },
+          { id: 'brutal', label: '4 — el dolor también es una textura', food: 'picante: muy alto' }
+        ]
+      },
+      {
+        id: 'q10', section: 'C', type: 'single',
+        text: 'Cuando sales de la ciudad, ¿qué paisaje te resetea mejor?',
+        help: 'No hace falta ponerse trascendente. Elige terreno.',
+        options: [
+          { id: 'costa', label: 'Costa, playa o calas con una excusa decente', plan: { costa: 4 } },
+          { id: 'montana', label: 'Montaña, bosque y aire que no cobra alquiler', plan: { monte: 4, naturaleza: 1 } },
+          { id: 'pueblo', label: 'Pueblo bonito, paseo corto y comida seria', plan: { pueblo: 4, gastro: 1 } },
+          { id: 'vistas', label: 'Mirador o sitio con vistas que justifiquen la foto', plan: { vistas: 4 } },
+          { id: 'ciudad', label: 'Me quedo cerca, pero con una buena misión', plan: { interior: 1, gastro: 1 } },
+          { id: 'casa', label: 'Salir ya es una negociación larga', plan: { descanso: 3 } }
+        ]
+      },
+      {
+        id: 'q11', section: 'C', type: 'multi', max: 2,
+        text: 'Marca hasta dos cosas que mejoran una escapada.',
+        help: 'Legal, seguro y con posibilidad razonable de volver entero.',
+        options: [
+          { id: 'vista', label: 'Vistas de verdad, no una farola en altura', plan: { vistas: 3 } },
+          { id: 'mercadillo', label: 'Mercadillo o tienda con tesoros prescindibles', plan: { mercadillo: 3 } },
+          { id: 'ruta', label: 'Ruta suave que no se convierta en documental', plan: { monte: 2, naturaleza: 2 } },
+          { id: 'curioso', label: 'Lugar curioso o histórico, legal y sin tetanos', plan: { cultura: 2, raro: 2 } },
+          { id: 'tranquilo', label: 'Zona tranquila: poca gente, buena pausa', plan: { descanso: 2, naturaleza: 1 } },
+          { id: 'comida', label: 'Comer bien en medio de la coartada paisajística', plan: { gastro: 3 } }
+        ]
+      },
+      {
+        id: 'q12', section: 'C', type: 'single',
+        text: 'Tu ruta ideal tiene este nivel de esfuerzo:',
+        help: 'La palabra “suave” se interpretará con prudencia.',
+        options: [
+          { id: 'paseo', label: 'Paseo fácil: andar, mirar, volver feliz', plan: { naturaleza: 2, vistas: 1 } },
+          { id: 'media', label: 'Algo de ruta, si hay recompensa clara', plan: { monte: 3, naturaleza: 2 } },
+          { id: 'objetivo', label: 'Caminar a un sitio concreto y hacer misión', plan: { raro: 1, vistas: 2 } },
+          { id: 'minimo', label: 'Moverme poco, pero estar en sitio bonito', plan: { vistas: 2, descanso: 2 } },
+          { id: 'ninguna', label: 'La naturaleza puede gestionarse desde una terraza', plan: { gastro: 1, descanso: 2 } }
+        ]
+      },
+      {
+        id: 'q13', section: 'C', type: 'single',
+        text: 'Plan espontáneo: ¿cuánta improvisación te parece sana?',
+        help: 'Sana. No “nos hemos perdido y ahora hay cabras”.',
+        options: [
+          { id: 'si', label: 'Bastante: una idea y combustible emocional', plan: { improvisado: 4 } },
+          { id: 'base', label: 'Con una base clara y margen para desviarse', plan: { improvisado: 3 } },
+          { id: 'poco', label: 'Poca: saber dónde vamos ya me parece lujo', plan: { pueblo: 1 } },
+          { id: 'cero', label: 'Plan cerrado, por favor. Soy una persona sencilla', plan: { descanso: 1 } }
+        ]
+      },
+      {
+        id: 'q14', section: 'D', type: 'single',
+        text: 'Trayecto máximo razonable para empezar a pasarlo bien:',
+        help: 'El coche no es una extensión de la personalidad. Afortunadamente.',
+        options: [
+          { id: '30', label: '20–30 min: más allá ya necesito dossier', car: '20–30 min' },
+          { id: '60', label: '45–60 min: correcto', car: '45–60 min' },
+          { id: '90', label: '90 min: si hay una razón de verdad', car: '90 min' },
+          { id: '120', label: '2 h o más: necesito que el plan justifique mi biografía', car: '2 h o más' },
+          { id: 'depende', label: 'Depende del plan, no soy una calculadora', car: 'depende del plan' }
+        ]
+      },
+      {
+        id: 'q15', section: 'D', type: 'single',
+        text: '¿Ida y vuelta en el mismo día?',
+        help: 'La logística no se toma como una declaración de principios.',
+        options: [
+          { id: 'si', label: 'Sí, sin drama si merece la pena', car: 'ida y vuelta: sí' },
+          { id: 'corto', label: 'Sí, si el trayecto no se pone épico', car: 'ida y vuelta: solo trayecto corto' },
+          { id: 'depende', label: 'Depende de lo que haya al otro lado', car: 'ida y vuelta: depende' },
+          { id: 'no', label: 'Prefiero no convertir el día en una auditoría', car: 'ida y vuelta: mejor evitar' }
+        ]
+      },
+      {
+        id: 'q16', section: 'D', type: 'single',
+        text: 'Carretera nocturna: ¿nivel de tolerancia?',
+        help: 'No se puntúa la temeridad. Se puntúa el sentido común.',
+        options: [
+          { id: 'bien', label: 'Bien, si la vuelta está clara', car: 'noche: bien con vuelta clara' },
+          { id: 'cerca', label: 'Solo si es cerca y sin niebla metafórica', car: 'noche: solo cerca' },
+          { id: 'poco', label: 'Mejor evitarla salvo plan muy bueno', car: 'noche: mejor evitar' },
+          { id: 'no', label: 'No gracias, mi cama existe por algo', car: 'noche: no' }
+        ]
+      },
+      {
+        id: 'q17', section: 'D', type: 'single',
+        text: 'Carreteras de curvas: elige tu declaración notarial.',
+        help: 'No hay respuesta valiente. Solo estómagos distintos.',
+        options: [
+          { id: 'gusto', label: 'Bien: forman parte del paisaje', car: 'curvas: bien' },
+          { id: 'moderado', label: 'Moderadas y con premio al final', car: 'curvas: moderadas' },
+          { id: 'poco', label: 'Las mínimas posibles, gracias', car: 'curvas: mínimas' },
+          { id: 'no', label: 'Prefiero vías donde no negocie con el asiento', car: 'curvas: no' }
+        ]
+      },
+      {
+        id: 'q18', section: 'D', type: 'single',
+        text: 'Madrugar para una escapada tiene esta defensa:',
+        help: 'No hace falta demostrar nada a las 07:00.',
+        options: [
+          { id: 'si', label: 'Sí, si evita calor y multitudes', car: 'madrugar: sí por estrategia' },
+          { id: 'razonable', label: 'Sí, pero una hora civilizada', car: 'madrugar: hora civilizada' },
+          { id: 'ocasional', label: 'Solo para algo excepcional', car: 'madrugar: excepcional' },
+          { id: 'no', label: 'No. Los amaneceres saben esperar', car: 'madrugar: no' }
+        ]
+      },
+      {
+        id: 'q19', section: 'D', type: 'single',
+        text: 'Volver tarde de un plan bueno:',
+        help: 'No se consideran “tarde” las 22:17 por motivos legales.',
+        options: [
+          { id: 'bien', label: 'Bien, si el día ha valido la pena', car: 'vuelta tarde: bien' },
+          { id: 'moderado', label: 'Hasta tarde moderada; tampoco soy murciélago', car: 'vuelta tarde: moderada' },
+          { id: 'poco', label: 'Mejor volver con la noche aún razonable', car: 'vuelta tarde: mejor pronto' },
+          { id: 'no', label: 'La vuelta tardía estropea el expediente', car: 'vuelta tarde: no' }
+        ]
+      },
+      {
+        id: 'q20', section: 'D', type: 'single',
+        text: 'Dormir fuera por un plan: ¿en qué casilla cae?',
+        help: 'La almohada local no será evaluada por TripAdvisor.',
+        options: [
+          { id: 'si', label: 'Sí, si convierte el plan en algo mejor', car: 'dormir fuera: sí' },
+          { id: 'ocasional', label: 'Ocasionalmente, con sitio decente', car: 'dormir fuera: ocasional' },
+          { id: 'raro', label: 'Rara vez; prefiero volver a base', car: 'dormir fuera: rara vez' },
+          { id: 'no', label: 'No me aporta suficiente para el trámite', car: 'dormir fuera: no' }
+        ]
+      },
+      {
+        id: 'q21', section: 'D', type: 'single',
+        text: 'Dilema de carretera: ¿cerca y muy bueno o lejos y memorable?',
+        help: 'Elige una filosofía, no un juramento de sangre.',
+        options: [
+          { id: 'cerca', label: 'Cerca y muy bueno: eficiencia sin vergüenza', car: 'prioriza destino cercano y bueno' },
+          { id: 'balance', label: 'Equilibrio: ni trámite ni peregrinación', car: 'prioriza equilibrio' },
+          { id: 'lejos', label: 'Lejos y memorable: que tenga historia', car: 'prioriza destino memorable' },
+          { id: 'depende', label: 'Depende. La vida no cabe en una rotonda', car: 'prioriza según plan' }
+        ]
+      },
+      {
+        id: 'q22', section: 'E', type: 'single',
+        text: 'Entorno ideal: ¿gente, calma o mezcla vigilada?',
+        help: 'Multitud no equivale automáticamente a ambiente.',
+        options: [
+          { id: 'tranquilo', label: 'Calma: poca gente y margen para respirar', env: 'ambiente tranquilo' },
+          { id: 'mezcla', label: 'Mezcla: vida alrededor, pero sin invasión', env: 'ambiente equilibrado' },
+          { id: 'animado', label: 'Animado: que pasen cosas y haya movimiento', env: 'ambiente animado' },
+          { id: 'depende', label: 'Depende del plan; no soy una planta de interior', env: 'ambiente según el plan' }
+        ]
+      },
+      {
+        id: 'q23', section: 'E', type: 'single',
+        text: 'Clima correcto para que no se tuerza el ánimo:',
+        help: 'Las olas de calor no cuentan como personalidad.',
+        options: [
+          { id: 'sombra', label: 'Sombra, aire y temperatura civilizada', env: 'sombra y aire' },
+          { id: 'ac', label: 'Aire acondicionado sin remordimientos', env: 'aire acondicionado' },
+          { id: 'sol', label: 'Sol sí, pero con pausas y estrategia', env: 'sol con estrategia' },
+          { id: 'noche', label: 'Mejor cuando ya no arde la calle', env: 'tarde o noche' },
+          { id: 'daigual', label: 'Me adapto mientras el plan compense', env: 'clima flexible' }
+        ]
+      },
+      {
+        id: 'q24', section: 'E', type: 'single',
+        text: '¿Cuánto caminar te parece una cantidad honrada?',
+        help: 'Los pasos no otorgan medallas. Por suerte.',
+        options: [
+          { id: 'mucho', label: 'Bastante: moverme forma parte del plan', energy: 'caminar bastante' },
+          { id: 'medio', label: 'Lo normal: paseo sí, expedición no', energy: 'caminar moderado' },
+          { id: 'poco', label: 'Poco: prefiero concentrar la energía', energy: 'caminar poco' },
+          { id: 'cero', label: 'Lo estrictamente necesario para llegar a una silla', energy: 'mínimo desplazamiento' }
+        ]
+      },
+      {
+        id: 'q25', section: 'E', type: 'single',
+        text: 'La intensidad ideal del plan es…',
+        help: 'El sofá premium es una opción legítima, no un fallo de carácter.',
+        options: [
+          { id: 'alta', label: 'Alta: hacer cosas, moverse y acabar con pruebas', energy: 'intensidad alta' },
+          { id: 'media', label: 'Media: una actividad y luego margen humano', energy: 'intensidad media' },
+          { id: 'baja', label: 'Baja: bien, lento y con pausa', energy: 'intensidad baja' },
+          { id: 'sofa', label: 'Sofá premium: recuperación con argumento', energy: 'sofá premium' }
+        ]
+      },
+      {
+        id: 'q26', section: 'E', type: 'single',
+        text: '¿Plan con estructura o improvisación con cinturón de seguridad?',
+        help: 'No hace falta llevar una hoja de cálculo. Salvo que quieras.',
+        options: [
+          { id: 'cerrado', label: 'Estructura clara: saber qué toca y cuándo', energy: 'estructura clara' },
+          { id: 'mitad', label: 'Una base y luego libertad vigilada', energy: 'base con libertad' },
+          { id: 'abierto', label: 'Bastante abierto: decidir sobre la marcha', energy: 'improvisación alta' },
+          { id: 'depende', label: 'Depende de la distancia y del calor', energy: 'estructura según contexto' }
+        ]
+      },
+      {
+        id: 'q27', section: 'F', type: 'single',
+        text: 'En un plan con cierta tensión de guion, tu postura es…',
+        help: 'Módulo voluntario. Nada íntimo, nada comprometedor, nada para un juicio oral.',
+        options: [
+          { id: 'si', label: 'Bien, mientras no se vuelva una telenovela', salseo: 'tolera tensión ligera con humor' },
+          { id: 'sutil', label: 'Solo si es muy sutil y nadie hace discursos', salseo: 'prefiere tensión muy sutil' },
+          { id: 'humor', label: 'Mejor convertida en broma antes de que crezca', salseo: 'prefiere blindarlo con humor' },
+          { id: 'no', label: 'Paso: prefiero planes sin niebla narrativa', salseo: 'prefiere cero tensión de guion' }
+        ]
+      },
+      {
+        id: 'q28', section: 'F', type: 'single',
+        text: 'La cercanía física casual en un plan te parece…',
+        help: 'Interpretación libre. La consultora no lee mentes y duerme mejor así.',
+        options: [
+          { id: 'normal', label: 'Normal, mientras sea natural y no incómoda', salseo: 'cercanía casual: normal' },
+          { id: 'depende', label: 'Depende del contexto, del sitio y del día', salseo: 'cercanía casual: depende del contexto' },
+          { id: 'poco', label: 'Mejor mantener espacio de calidad', salseo: 'prefiere espacio personal' },
+          { id: 'cero', label: 'Cuanto menos se analice, mejor', salseo: 'no quiere analizar cercanía' }
+        ]
+      },
+      {
+        id: 'q29', section: 'F', type: 'single',
+        text: 'Humor un poco subido de tono: ¿qué margen tiene?',
+        help: 'Elegancia, por favor. O al menos coartada suficiente.',
+        options: [
+          { id: 'alto', label: 'Bastante, si tiene gracia de verdad', salseo: 'humor subido: margen amplio' },
+          { id: 'medio', label: 'Moderado: bien usado, no como profesión', salseo: 'humor subido: margen medio' },
+          { id: 'poco', label: 'Poco: prefiero ironía limpia', salseo: 'humor subido: margen bajo' },
+          { id: 'no', label: 'No es mi terreno', salseo: 'humor subido: mejor evitar' }
+        ]
+      },
+      {
+        id: 'q30', section: 'G', type: 'multi', max: 3,
+        text: 'Tres condiciones que pueden arruinar un plan sin piedad.',
+        help: 'Hasta 3. El antirradar existe para evitar catástrofes evitables.',
+        options: [
+          { id: 'colas', label: 'Colas largas para algo que no lo merece', risk: 'colas largas sin recompensa' },
+          { id: 'calor', label: 'Calor absurdo sin sombra ni refugio', risk: 'calor absurdo sin refugio' },
+          { id: 'masas', label: 'Masas humanas pegadas a mi existencia', risk: 'masificación' },
+          { id: 'vago', label: 'Plan vago de “ya veremos” sin una sola pista', risk: 'improvisación vacía' },
+          { id: 'trayecto', label: 'Trayecto eterno con premio mediocre', risk: 'trayecto largo sin premio' },
+          { id: 'fotos', label: 'Foto obligatoria cada cuatro metros', risk: 'foto obligatoria constante' }
+        ]
+      },
+      {
+        id: 'q31', section: 'G', type: 'multi', max: 2,
+        text: 'Dos planes que no elegirías por iniciativa propia.',
+        help: 'Esta sección salva vidas sociales. Marca hasta 2.',
+        options: [
+          { id: 'centro', label: 'Centro comercial por deporte', risk: 'centro comercial como destino' },
+          { id: 'turismo', label: 'Turismo de once horas con mapa y sin piedad', risk: 'turismo maratoniano' },
+          { id: 'karaoke', label: 'Karaoke con público demasiado confiado', risk: 'karaoke' },
+          { id: 'rally', label: 'Ruta sin parar, con la alegría de una auditoría', risk: 'ruta sin pausas' },
+          { id: 'taller', label: 'Taller de cuatro horas para descubrir una vocación', risk: 'taller demasiado largo' },
+          { id: 'fiesta', label: 'Sitio tan ruidoso que exige lectura de labios', risk: 'ruido extremo' }
+        ]
+      },
+      {
+        id: 'q32', section: 'G', type: 'single',
+        text: '¿Qué aceptarías solo por chantaje emocional ficticio?',
+        help: 'Ficticio. Nadie ha sido herido durante la elaboración del expediente.',
+        options: [
+          { id: 'madrugar', label: 'Madrugar de forma ofensiva', risk: 'madrugar ofensivamente' },
+          { id: 'calor', label: 'Pasear al sol cuando la ciudad está en llamas', risk: 'pasear al sol extremo' },
+          { id: 'curvas', label: 'Curvas durante una hora para ver una piedra famosa', risk: 'curvas por recompensa pobre' },
+          { id: 'cola', label: 'Esperar una cola por una foto que no pedí', risk: 'cola para foto' },
+          { id: 'algo', label: 'Actividad deportiva con nombre de castigo medieval', risk: 'deporte castigador' },
+          { id: 'ninguna', label: 'Ninguna. Tengo límites y documentación', risk: 'chantaje ficticio no autorizado' }
+        ]
+      }
+    ];
+
+    const questionMap = Object.fromEntries(questions.map(q => [q.id, q]));
+    const sectionOrder = ['A', 'B', 'C', 'D', 'E', 'F', 'G'];
+
+    let state = {
+      started: false,
+      current: 0,
+      answers: {},
+      saveLocal: true
+    };
+    let hasSavedData = false;
+
+    function safeRead() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object' && parsed.answers && typeof parsed.answers === 'object') {
+          state.current = Math.min(Math.max(Number(parsed.current) || 0, 0), questions.length);
+          state.answers = parsed.answers;
+          state.saveLocal = parsed.saveLocal !== false;
+          hasSavedData = Object.keys(state.answers).length > 0 || state.current > 0;
+        }
+      } catch (error) {
+        hasSavedData = false;
+      }
+    }
+
+    function persist() {
+      if (!state.saveLocal) return;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          current: state.current,
+          answers: state.answers,
+          saveLocal: true
+        }));
+        hasSavedData = Object.keys(state.answers).length > 0 || state.current > 0;
+      } catch (error) {
+        setStatus('El navegador no ha querido guardar nada. La consultora sigue sin servidores.');
+      }
+    }
+
+    function eraseSaved() {
+      try { localStorage.removeItem(STORAGE_KEY); } catch (error) { /* sin drama */ }
+      hasSavedData = false;
+      state.saveLocal = false;
+    }
+
+    function getValues(questionId) {
+      const value = state.answers[questionId];
+      return Array.isArray(value) ? value : [];
+    }
+
+    function getOptions(questionId) {
+      const q = questionMap[questionId];
+      if (!q) return [];
+      const selected = new Set(getValues(questionId));
+      return q.options.filter(opt => selected.has(opt.id));
+    }
+
+    function answerText(questionId, joiner = ' · ') {
+      return getOptions(questionId).map(opt => opt.label).join(joiner);
+    }
+
+    function answered(questionId) {
+      return getValues(questionId).length > 0;
+    }
+
+    function escapeHTML(value) {
+      return String(value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function blockNumber(section) {
+      return sectionOrder.indexOf(section) + 1;
+    }
+
+    function renderTopbar() {
+      return `
+        <header class="topbar">
+          <div class="wordmark"><span class="mark" aria-hidden="true">CM</span> Inteligencia recreativa</div>
+          <div class="privacy-pill">sin servidores</div>
+        </header>`;
+    }
+
+    function renderWelcome() {
+      app.innerHTML = `${renderTopbar()}
+        <section class="hero screen" aria-labelledby="welcome-title">
+          <p class="eyebrow">Departamento de Inteligencia Recreativa<br>y Decisiones Cuestionables</p>
+          <h1 id="welcome-title">ESTUDIO DE MERCADO DE CARLOS</h1>
+          <p class="subtitle">Este estudio existe para evitar proponer planes que parezcan una condena administrativa.</p>
+          <div class="actions">
+            <button class="button primary" id="start-study" type="button">Iniciar estudio</button>
+            ${hasSavedData ? '<button class="button secondary" id="resume-study" type="button">Retomar expediente</button>' : ''}
+          </div>
+          ${hasSavedData ? '<div class="resume-note">Hay un expediente guardado en este dispositivo. No ha sido revisado por nadie con chaqueta.</div>' : ''}
+          <div class="privacy-note">
+            <label class="save-control">
+              <input type="checkbox" id="save-local" ${state.saveLocal ? 'checked' : ''}>
+              <span><strong>Guardar aquí</strong><br>Tus respuestas se quedan en este dispositivo. La consultora no tiene servidores, ni presupuesto para ellos.</span>
+            </label>
+          </div>
+          ${hasSavedData ? '<div class="actions"><button class="button ghost" id="clear-saved-welcome" type="button">Borrar respuestas locales</button></div>' : ''}
+          <p class="status" id="status" aria-live="polite"></p>
+        </section>`;
+
+      document.getElementById('start-study').addEventListener('click', () => {
+        state.started = true;
+        state.current = 0;
+        state.answers = {};
+        try { localStorage.removeItem(STORAGE_KEY); } catch (error) { /* sin drama */ }
+        hasSavedData = false;
+        render();
+      });
+
+      const resume = document.getElementById('resume-study');
+      if (resume) {
+        resume.addEventListener('click', () => {
+          state.started = true;
+          render();
+        });
+      }
+
+      const saveToggle = document.getElementById('save-local');
+      saveToggle.addEventListener('change', (event) => {
+        state.saveLocal = event.target.checked;
+        if (state.saveLocal) {
+          persist();
+          setStatus('Guardado local activado. Qué época tan tecnológicamente modesta.');
+        } else {
+          eraseSaved();
+          setStatus('Guardado local desactivado y expediente local borrado.');
+        }
+      });
+
+      const clear = document.getElementById('clear-saved-welcome');
+      if (clear) {
+        clear.addEventListener('click', () => {
+          eraseSaved();
+          renderWelcome();
+          setStatus('Respuestas locales borradas. El expediente ha desaparecido con dignidad.');
+        });
+      }
+    }
+
+    function renderQuestion() {
+      const q = questions[state.current];
+      if (!q) {
+        renderReport();
+        return;
+      }
+      const selected = new Set(getValues(q.id));
+      const percent = Math.round(((state.current + 1) / questions.length) * 100);
+      const isMulti = q.type === 'multi';
+      const currentCount = selected.size;
+      const sectionInfo = sections[q.section];
+      const isSalseo = q.section === 'F';
+      const isFirstSalseo = q.id === 'q27';
+
+      const choices = q.options.map(option => {
+        const active = selected.has(option.id);
+        const disabled = isMulti && !active && currentCount >= q.max;
+        return `
+          <button type="button" class="choice" data-choice="${option.id}" aria-pressed="${active}" ${disabled ? 'disabled' : ''}>
+            <span class="choice-label">${escapeHTML(option.label)}</span>
+            <span class="choice-state" aria-hidden="true">✓</span>
+          </button>`;
+      }).join('');
+
+      app.innerHTML = `${renderTopbar()}
+        <section class="screen" aria-labelledby="question-title">
+          <div class="progress-area" aria-label="Avance del estudio">
+            <div class="progress-copy"><span><strong>Bloque ${blockNumber(q.section)} de ${sectionOrder.length}</strong> · ${sectionInfo.short}</span><span>${percent}%</span></div>
+            <div class="progress-track" aria-hidden="true"><div class="progress-fill" style="width:${percent}%"></div></div>
+          </div>
+          ${isSalseo ? `
+            <aside class="callout" aria-label="Módulo voluntario">
+              <p>${isFirstSalseo ? 'Este apartado es voluntario. La consultora no se hace responsable de conclusiones científicamente cuestionables.' : 'Sigues en el módulo voluntario. La salida de emergencia sigue operativa.'}</p>
+              <button class="button ghost" id="skip-salseo" type="button">${isFirstSalseo ? 'Saltar módulo con elegancia' : 'Saltar el resto del módulo'}</button>
+            </aside>` : ''}
+          <article class="question-card">
+            <div class="section-tag">${sectionInfo.name}</div>
+            <h1 class="question-text" id="question-title">${escapeHTML(q.text)}</h1>
+            <p class="question-help">${escapeHTML(q.help)}</p>
+            <div class="choice-grid ${isMulti ? 'type-multi' : ''} ${q.options.length <= 4 ? 'single-column' : ''}" role="group" aria-label="Opciones de respuesta">
+              ${choices}
+            </div>
+            ${isMulti ? `<div class="limit-row"><span>Máximo: ${q.max}</span><strong>${currentCount}/${q.max} seleccionadas</strong></div>` : ''}
+            <div class="nav-actions">
+              <button class="button ghost" id="back" type="button" ${state.current === 0 ? 'disabled' : ''}>← Atrás</button>
+              <div class="right-actions">
+                <button class="button ghost skip" id="skip" type="button">Pasar de esta pregunta con dignidad</button>
+                <button class="button primary" id="next" type="button">${state.current === questions.length - 1 ? 'Ver informe' : 'Continuar →'}</button>
+              </div>
+            </div>
+          </article>
+          <p class="status" id="status" aria-live="polite"></p>
+        </section>`;
+
+      app.querySelectorAll('[data-choice]').forEach(button => {
+        button.addEventListener('click', () => selectOption(q, button.dataset.choice));
+      });
+      document.getElementById('back').addEventListener('click', goBack);
+      document.getElementById('next').addEventListener('click', goNext);
+      document.getElementById('skip').addEventListener('click', () => {
+        delete state.answers[q.id];
+        goNext();
+      });
+      const skipSalseo = document.getElementById('skip-salseo');
+      if (skipSalseo) skipSalseo.addEventListener('click', skipOptionalModule);
+    }
+
+    function selectOption(q, optionId) {
+      const values = getValues(q.id);
+      if (q.type === 'multi') {
+        const exists = values.includes(optionId);
+        if (exists) {
+          state.answers[q.id] = values.filter(value => value !== optionId);
+        } else if (values.length < q.max) {
+          state.answers[q.id] = [...values, optionId];
+        }
+      } else {
+        state.answers[q.id] = [optionId];
+      }
+      persist();
+      renderQuestion();
+    }
+
+    function goBack() {
+      if (state.current > 0) {
+        state.current -= 1;
+        persist();
+        renderQuestion();
+      }
+    }
+
+    function goNext() {
+      state.current += 1;
+      persist();
+      render();
+    }
+
+    function skipOptionalModule() {
+      while (state.current < questions.length && questions[state.current].section === 'F') {
+        delete state.answers[questions[state.current].id];
+        state.current += 1;
+      }
+      persist();
+      render();
+    }
+
+    function collectPlanScores() {
+      const score = {};
+      Object.keys(state.answers).forEach(questionId => {
+        getOptions(questionId).forEach(option => {
+          if (option.plan) {
+            Object.entries(option.plan).forEach(([key, value]) => {
+              score[key] = (score[key] || 0) + value;
+            });
+          }
+        });
+      });
+      return score;
+    }
+
+    function pickedValues(property) {
+      const values = [];
+      Object.keys(state.answers).forEach(questionId => {
+        getOptions(questionId).forEach(option => {
+          if (option[property]) values.push(option[property]);
+        });
+      });
+      return [...new Set(values)];
+    }
+
+    function firstSentence(parts, fallback) {
+      const clean = parts.filter(Boolean);
+      return clean.length ? clean.join(' · ') + '.' : fallback;
+    }
+
+    function makeReportData() {
+      const planScores = collectPlanScores();
+      const topPlans = Object.entries(planScores)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 5)
+        .map(([key]) => planLabels[key]);
+      const risks = pickedValues('risk');
+      const foods = pickedValues('food');
+      const carParts = [
+        answerText('q14'), answerText('q15'), answerText('q16'), answerText('q17'),
+        answerText('q18'), answerText('q19'), answerText('q20'), answerText('q21')
+      ].filter(Boolean);
+      const energyParts = [answerText('q25'), answerText('q24'), answerText('q26')].filter(Boolean);
+      const envParts = [answerText('q22'), answerText('q23')].filter(Boolean);
+      const salseo = pickedValues('salseo');
+      const answeredCount = Object.values(state.answers).filter(values => Array.isArray(values) && values.length).length;
+
+      const recommendations = [];
+      if (topPlans.length) recommendations.push(`Priorizar ${topPlans.slice(0, 2).join(' y ')}.`);
+      if (risks.length) recommendations.push(`Evitar especialmente ${risks.slice(0, 2).join(' y ')}.`);
+      if (answerText('q14')) recommendations.push(`Para coche: ${answerText('q14').toLowerCase()}.`);
+      if (answerText('q23')) recommendations.push(`En verano, tener presente: ${answerText('q23').toLowerCase()}.`);
+      if (!recommendations.length) recommendations.push('Proponer una opción clara, corta y sin vender humo. El expediente aún está en fase fantasma.');
+
+      return {
+        topPlans,
+        risks,
+        foods,
+        car: firstSentence(carParts, 'No hay datos suficientes de coche. Tratar el trayecto como asunto sensible.'),
+        energy: firstSentence(energyParts, 'Perfil de energía sin declarar. Empezar con intensidad media y salida fácil.'),
+        environment: firstSentence(envParts, 'Ambiente no declarado. Elegir una opción con margen para escapar del ruido.'),
+        salseo,
+        recommendations,
+        answeredCount
+      };
+    }
+
+    function listMarkup(items, emptyText) {
+      if (!items.length) return `<p>${escapeHTML(emptyText)}</p>`;
+      return `<ul>${items.map(item => `<li>${escapeHTML(item)}</li>`).join('')}</ul>`;
+    }
+
+    function reportText(data) {
+      const lines = [
+        'INFORME CONFIDENCIAL DE CARLOS',
+        'Departamento de Inteligencia Recreativa y Decisiones Cuestionables',
+        '',
+        `Respuestas archivadas: ${data.answeredCount} de ${questions.length}.`,
+        '',
+        'AFINIDADES ALTAS',
+        ...(data.topPlans.length ? data.topPlans.map(item => `- ${item}`) : ['- Datos insuficientes: el sujeto ha usado su derecho al misterio.']),
+        '',
+        'RIESGO DE RECHAZO',
+        ...(data.risks.length ? data.risks.map(item => `- ${item}`) : ['- Ninguna alarma marcada. No confundir con carta blanca.']),
+        '',
+        'PERFIL DE ENERGÍA',
+        data.energy,
+        '',
+        'COCHE Y ESCAPADAS',
+        data.car,
+        '',
+        'COMER SIN DRAMAS',
+        data.foods.length ? data.foods.join(' · ') + '.' : 'Datos gastronómicos sin declarar. Proponer algo fiable y no filosofar sobre la carta.',
+        '',
+        'AMBIENTE',
+        data.environment,
+        ...(data.salseo.length ? ['', 'MÓDULO VOLUNTARIO', data.salseo.join(' · ') + '.'] : []),
+        '',
+        'RECOMENDACIONES PARA QUIEN ORGANIZA',
+        ...data.recommendations.map(item => `- ${item}`),
+        '',
+        'Nota metodológica: este informe no es vinculante, pero ignorarlo puede terminar en una terraza a 38 grados.'
+      ];
+      return lines.join('\n');
+    }
+
+    function renderReport() {
+      state.current = questions.length;
+      persist();
+      const data = makeReportData();
+      const report = reportText(data);
+      app.innerHTML = `${renderTopbar()}
+        <section class="screen" aria-labelledby="report-title">
+          <header class="report-head">
+            <p class="eyebrow">Expediente final · ${data.answeredCount}/${questions.length} registros útiles</p>
+            <h1 id="report-title">INFORME CONFIDENCIAL DE CARLOS</h1>
+            <p>Conclusiones extraídas sin interrogatorios, sin servidores y con un respeto razonable por la dignidad humana.</p>
+          </header>
+          <div class="report-grid two">
+            <article class="report-card accent">
+              <p class="report-label">Afinidades altas</p>
+              ${listMarkup(data.topPlans, 'El sujeto ha protegido su misterio. Empezar por una propuesta corta y concreta.')}
+            </article>
+            <article class="report-card">
+              <p class="report-label">Riesgo de rechazo</p>
+              ${listMarkup(data.risks, 'Sin alarmas específicas. No asumir inmunidad a los planes malos.')}
+            </article>
+          </div>
+          <div class="report-grid" style="margin-top:12px">
+            <article class="report-card">
+              <p class="report-label">Perfil de energía</p>
+              <p>${escapeHTML(data.energy)}</p>
+            </article>
+            <article class="report-card">
+              <p class="report-label">Coche y escapadas</p>
+              <p>${escapeHTML(data.car)}</p>
+            </article>
+            <article class="report-card">
+              <p class="report-label">Comer sin dramas</p>
+              <p>${escapeHTML(data.foods.length ? data.foods.join(' · ') + '.' : 'Datos gastronómicos sin declarar. Proponer algo fiable y no filosofar sobre la carta.')}</p>
+            </article>
+            <article class="report-card">
+              <p class="report-label">Ambiente</p>
+              <p>${escapeHTML(data.environment)}</p>
+            </article>
+            ${data.salseo.length ? `
+              <article class="report-card">
+                <p class="report-label">Módulo voluntario</p>
+                <p>${escapeHTML(data.salseo.join(' · ') + '.')}</p>
+              </article>` : ''}
+            <article class="report-card accent">
+              <p class="report-label">Para quien organice</p>
+              ${listMarkup(data.recommendations, 'Proponer una opción clara, corta y con plan B.')}
+            </article>
+          </div>
+          <div class="report-actions">
+            <button class="button primary" id="copy-report" type="button">Copiar informe</button>
+            <button class="button secondary" id="share-report" type="button">Compartir informe</button>
+            <button class="button secondary" id="download-report" type="button">Descargar resultados</button>
+            <button class="button secondary" id="restart" type="button">Empezar de cero y fingir que esto no ocurrió</button>
+            <button class="button danger" id="erase-local" type="button">Borrar respuestas locales</button>
+          </div>
+          <p class="status" id="status" aria-live="polite"></p>
+          <p class="footnote">Tus respuestas se quedan en este dispositivo. La consultora no tiene servidores, ni presupuesto para ellos.</p>
+        </section>`;
+
+      document.getElementById('copy-report').addEventListener('click', () => copyReport(report));
+      document.getElementById('share-report').addEventListener('click', () => shareReport(report));
+      document.getElementById('download-report').addEventListener('click', () => downloadReport(report));
+      document.getElementById('restart').addEventListener('click', restartStudy);
+      document.getElementById('erase-local').addEventListener('click', () => {
+        eraseSaved();
+        setStatus('Copia local borrada. El informe visible sigue aquí hasta que decidas borrarlo de tu memoria.');
+      });
+    }
+
+    function setStatus(message) {
+      const status = document.getElementById('status');
+      if (status) status.textContent = message;
+    }
+
+    async function copyReport(text) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const area = document.createElement('textarea');
+          area.value = text;
+          area.setAttribute('readonly', '');
+          area.style.position = 'fixed';
+          area.style.opacity = '0';
+          document.body.appendChild(area);
+          area.select();
+          const copied = document.execCommand('copy');
+          document.body.removeChild(area);
+          if (!copied) throw new Error('copy failed');
+        }
+        setStatus('Informe copiado. Manejar con discreción y criterio variable.');
+      } catch (error) {
+        setStatus('No se ha podido copiar automáticamente. El navegador se ha puesto exquisito.');
+      }
+    }
+
+    async function shareReport(text) {
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: 'Informe confidencial de Carlos',
+            text
+          });
+          setStatus('Informe compartido. El expediente ya circula bajo su propia responsabilidad.');
+          return;
+        } catch (error) {
+          if (error && error.name === 'AbortError') {
+            setStatus('Compartir cancelado. El expediente sigue bajo custodia.');
+            return;
+          }
+        }
+      }
+      await copyReport(text);
+      setStatus('No había opción de compartir. Se ha copiado el informe al portapapeles.');
+    }
+
+    function downloadReport(text) {
+      const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'informe-confidencial-carlos.txt';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      setStatus('Resultados descargados. Un .txt, como corresponde a un expediente serio.');
+    }
+
+    function restartStudy() {
+      state.current = 0;
+      state.answers = {};
+      state.started = true;
+      try { localStorage.removeItem(STORAGE_KEY); } catch (error) { /* sin drama */ }
+      hasSavedData = false;
+      render();
+    }
+
+    function render() {
+      if (!state.started) {
+        renderWelcome();
+      } else if (state.current >= questions.length) {
+        renderReport();
+      } else {
+        renderQuestion();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    safeRead();
+    render();
+  })();
+  </script>
+</body>
+</html>
